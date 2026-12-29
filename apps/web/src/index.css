@@ -1,0 +1,96 @@
+@import "tailwindcss";
+/* Fonts are bundled with the app: the CSP allows no external hosts. */
+@import "@fontsource/titillium-web/400.css";
+@import "@fontsource/titillium-web/600.css";
+@import "@fontsource/titillium-web/700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens (0.5.0 prototype). Utilities read the CSS variables, so the dark theme only
+   redefines the variables. Blue = actions and focus, green = "linked / in sync". */
+@theme inline {
+  --font-sans: "Titillium Web", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Titillium Web", ui-sans-serif, system-ui, sans-serif;
+  --color-page: var(--cb-page);
+  --color-surface: var(--cb-surface);
+  --color-line: var(--cb-line);
+  --color-ink: var(--cb-ink);
+  --color-muted: var(--cb-muted);
+  --color-brand: var(--cb-brand);
+  --color-brand-soft: var(--cb-brand-soft);
+  --color-on-brand: var(--cb-on-brand);
+  --color-ok: var(--cb-ok);
+  --color-ok-soft: var(--cb-ok-soft);
+  --color-warn: var(--cb-warn);
+  --color-warn-soft: var(--cb-warn-soft);
+  --color-bad: var(--cb-bad);
+  --color-bad-soft: var(--cb-bad-soft);
+  --color-logo-blue: var(--cb-logo-blue);
+  --color-logo-green: var(--cb-logo-green);
+  --color-ms: #1f5bd6;
+  --color-gg: #2a9d4b;
+}
+
+:root {
+  --cb-page: #f6f8fb;
+  --cb-surface: #ffffff;
+  --cb-line: #dfe5ee;
+  --cb-ink: #142033;
+  --cb-muted: #5b6b82;
+  --cb-brand: #1f5bd6;
+  --cb-brand-soft: #e7eefc;
+  --cb-on-brand: #ffffff;
+  /* ok and warn darkened to reach 4.5:1 on their soft backgrounds (WCAG AA). */
+  --cb-ok: #1f7a3d;
+  --cb-ok-soft: #e5f5ea;
+  --cb-warn: #9a5c00;
+  --cb-warn-soft: #fff3dc;
+  --cb-bad: #c2362f;
+  --cb-bad-soft: #fde9e7;
+  /* Icon colors, for the wordmark. */
+  --cb-logo-blue: #064bc5;
+  --cb-logo-green: #2db509;
+  color-scheme: light;
+}
+
+.dark {
+  --cb-page: #0f1520;
+  --cb-surface: #161e2c;
+  --cb-line: #263246;
+  --cb-ink: #e6ecf5;
+  --cb-muted: #93a3bb;
+  --cb-brand: #6b9cff;
+  --cb-brand-soft: #1b2a47;
+  /* White on the light dark-theme blue is 2.7:1; the page color is 6.8:1. */
+  --cb-on-brand: #0f1520;
+  --cb-ok: #4cc777;
+  --cb-ok-soft: #15301f;
+  --cb-warn: #f0b04d;
+  --cb-warn-soft: #33270f;
+  --cb-bad: #ff7b72;
+  --cb-bad-soft: #3a1a18;
+  /* The icon blue is too dark to read on dark surfaces (~2.2:1); same hue, lighter. */
+  --cb-logo-blue: #4d84f0;
+  --cb-logo-green: #2db509;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--cb-page);
+  color: var(--cb-ink);
+  font-family: var(--font-sans);
+  /* Titillium Web has a small x-height (0.50): letters a little larger, layout unchanged. */
+  font-size-adjust: 0.53;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cb-brand);
+  outline-offset: 2px;
+}

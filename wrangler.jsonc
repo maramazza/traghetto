@@ -1,0 +1,51 @@
+// Traghetto Worker configuration.
+// Resource IDs are intentionally omitted: Wrangler and the "Deploy to Cloudflare" flow
+// provision the D1 database and queue in the deploying account.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "traghetto",
+  "main": "apps/worker/src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Smaller bundle = less code to parse on every cold start (Free plan CPU budget).
+  "minify": true,
+  // Invocation logs would store every request URL, including OAuth callback codes.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+  "assets": {
+    "directory": "apps/web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "traghetto",
+      "migrations_dir": "migrations","database_id": "ccc04040-6581-4a46-82ed-2cb7c0365d8b",
+    },
+  ],
+  "queues": {
+    "producers": [{ "binding": "SYNC_QUEUE", "queue": "traghetto-sync" }],
+    "consumers": [{ "queue": "traghetto-sync", "max_batch_size": 1, "max_retries": 3 }],
+  },
+  // One central scheduler for all profiles (ADR 0003).
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": { "APP_ENV": "production" },
+  "env": {
+    "staging": {
+      "name": "traghetto-staging",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "traghetto-staging",
+          "migrations_dir": "migrations",
+        },
+      ],
+      "queues": {
+        "producers": [{ "binding": "SYNC_QUEUE", "queue": "traghetto-sync-staging" }],
+        "consumers": [{ "queue": "traghetto-sync-staging", "max_batch_size": 1, "max_retries": 3 }],
+      },
+      "triggers": { "crons": ["*/5 * * * *"] },
+      "vars": { "APP_ENV": "staging" },
+    },
+  },
+}

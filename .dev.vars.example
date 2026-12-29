@@ -1,0 +1,7 @@
+# Required secrets. For local development copy this file to .dev.vars (gitignored).
+# The Deploy to Cloudflare flow prompts for each entry below.
+
+# At least 32 random characters. Encrypts stored OAuth credentials. Example: openssl rand -base64 32
+ENCRYPTION_KEY=
+# Password for signing in to your Traghetto dashboard. At least 12 characters.
+ADMIN_PASSWORD=

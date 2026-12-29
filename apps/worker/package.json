@@ -1,0 +1,26 @@
+{
+  "name": "@traghetto/worker",
+  "version": "0.8.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --config ../../wrangler.jsonc --var PUBLIC_URL:http://localhost:5173",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@traghetto/core": "workspace:*",
+    "@traghetto/database": "workspace:*",
+    "@traghetto/provider-google": "workspace:*",
+    "@traghetto/provider-microsoft": "workspace:*",
+    "@traghetto/security": "workspace:*",
+    "@traghetto/shared": "workspace:*",
+    "@simplewebauthn/server": "14.2.1",
+    "hono": "5.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.0",
+    "vitest": "5.1.2"
+  }
+}
